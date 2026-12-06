@@ -16,7 +16,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--line:#e8e8e8;
@@ -86,6 +86,25 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 .sx b{display:block;font-weight:600}
 .sx small{display:block;margin-top:2px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
 .sx .more,.sx .none{padding:10px 12px;font-size:12px;color:#6b6b6b}
+/* Promo popup */
+.wp{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.wp.on{display:flex}
+.wp-box{position:relative;width:100%;max-width:380px;background:#fff;animation:wpIn .35s ease;max-height:100%;overflow:auto}
+@keyframes wpIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.wp-x{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.wp-top{position:relative;background:#000;color:#fff;text-align:left;padding:28px 24px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.wp-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wp-top::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,.05) 100%)}
+.wp-top > *:not(img){position:relative;z-index:1}
+.wp-top small{display:block;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#ddd}
+.wp-top small::after{content:"";display:block;width:28px;height:2px;background:#fff;margin-top:10px}
+.wp-big{display:flex;align-items:flex-end;justify-content:flex-start;gap:6px;margin:8px 0 4px -2px;font-family:var(--display);text-transform:uppercase;line-height:1}
+.wp-big b{font-weight:400;font-size:clamp(56px,17vw,72px);letter-spacing:-.01em}
+.wp-big span{font-size:20px;letter-spacing:.06em;padding-bottom:7px}
+.wp-top p{margin:0;max-width:220px;font-size:12px;line-height:1.5;color:#eee}
+.wp-body{padding:22px 28px 28px}
+.wp-btn{height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:background .25s,color .25s}
+.wp-btn:hover,.wp-btn:focus-visible{background:#fff;color:var(--ink)}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
   nav{display:none}
@@ -146,6 +165,22 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
   </div>
   <div class="copy">R Culture IL® 2026</div>
 </footer>
+
+<!-- Promo popup. Picture behind the 20%: put popup-bg.png in the same folder -->
+<div class="wp" id="wp" role="dialog" aria-modal="true" aria-label="Watches">
+  <div class="wp-box">
+    <button class="wp-x" id="wpX" type="button" aria-label="Close">✕</button>
+    <div class="wp-top">
+      <img src="popup-bg.png" alt="" onerror="this.remove()">
+      <small>New · Watches</small>
+      <div class="wp-big"><b>20%</b><span>Off</span></div>
+      <p>Rolex, Omega, Cartier and more.</p>
+    </div>
+    <div class="wp-body">
+      <a class="wp-btn" href="watches.html">To the page</a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -232,5 +267,22 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 })();
 </script>
 <script src="auth-ui.js"></script>
+<script>
+/* Popup: shows after 5 seconds, once per session */
+(function(){
+  var wp=document.getElementById('wp');
+  if(!wp)return;
+  var force=/[?&]popup/.test(location.search);
+  try{ if(!force&&sessionStorage.getItem('idxPopupSeen'))return; }catch(e){}
+  function close(){
+    wp.classList.remove('on');
+    try{ sessionStorage.setItem('idxPopupSeen','1'); }catch(e){}
+  }
+  setTimeout(function(){ wp.classList.add('on'); }, force?500:5000);
+  document.getElementById('wpX').addEventListener('click',close);
+  wp.addEventListener('click',function(e){ if(e.target===wp)close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')close(); });
+})();
+</script>
 </body>
 </html>
