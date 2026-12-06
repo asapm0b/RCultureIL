@@ -4,28 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watches | R CULTURE IL</title>
-
 <link rel="icon" type="image/png" href="favicon.png?v=4">
+<link rel="shortcut icon" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="favicon.png?v=4">
-<meta name="theme-color" content="#0a0a0a">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{
-  --bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--line:#e8e8e8;
+:root{--bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--line:#e8e8e8;
   --display:'Anton','Impact','Arial Narrow',sans-serif;
-  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-}
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
 a{color:inherit;text-decoration:none}
 img{display:block}
+
 .ticker{background:var(--ink);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:9px 0}
 .ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
 @keyframes scroll{to{transform:translateX(-100%)}}
+
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .left,.right{display:flex;align-items:center;gap:16px}
@@ -35,18 +33,20 @@ nav a{position:relative;padding:4px 0}
 nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .25s}
 nav a:hover::after,nav a.on::after{width:100%}
 .cart{font-size:13px;font-weight:600;letter-spacing:.08em}
-.search{position:relative;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ink);padding:3px 0;width:130px;transition:width .25s}
+
+.search{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ink);padding:3px 0;width:130px;transition:width .25s}
 .search:focus-within{width:180px}
 .search input{border:0;outline:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.06em;width:100%;color:var(--ink);padding:0}
 .search input::placeholder{color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .search button{border:0;background:none;padding:0;cursor:pointer;display:flex;color:var(--ink)}
 .search svg,.cart-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 .cart-btn{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid var(--ink);transition:background .25s,color .25s}
 .cart-btn:hover{background:var(--ink);color:#fff}
 .cart-btn svg{width:18px;height:18px}
 .cart-count{position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink);color:#fff;border:1.5px solid #fff;font-size:10px;font-weight:600;line-height:14px;text-align:center}
 
-/* Hero (same as index) */
+/* hero (same as index) */
 .hero{position:relative;background:var(--ink);color:#fff;min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;overflow:hidden}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
@@ -56,25 +56,65 @@ nav a:hover::after,nav a.on::after{width:100%}
 .btn{margin-top:44px;display:inline-block;padding:16px 56px;border:1.5px solid #fff;background:transparent;color:#fff;font-size:13px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;transition:background .25s,color .25s}
 .btn:hover,.btn:focus-visible{background:#fff;color:var(--ink)}
 
-/* Shop */
-.shop{max-width:1200px;margin:0 auto;padding:96px 24px}
+/* products */
+.products{max-width:1200px;margin:0 auto;padding:96px 24px}
 .tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
 .tools h2{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.05em;text-transform:uppercase;margin:0}
-.count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tools p{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px}
 .card{display:flex;flex-direction:column}
-.pic{position:relative;aspect-ratio:1/1;background:#f2f2f2;overflow:hidden}
+.pic{position:relative;aspect-ratio:1/1;background:#f2f2f2;overflow:hidden;cursor:pointer}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .card:hover .pic img{transform:scale(1.06)}
-.pic .ph-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:28px;letter-spacing:.06em;color:#c9c9c9;text-transform:uppercase}
-.info{padding:14px 2px 0;flex:1;display:flex;flex-direction:column;gap:4px}
-.brand{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.name{font-size:14px;font-weight:600;line-height:1.3}
-.price{font-size:13px;color:var(--ink)}
-.add{margin-top:12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:11px 14px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.pic .no{position:absolute;top:12px;left:14px;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.pic .ph-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:26px;letter-spacing:.06em;color:#c9c9c9;text-transform:uppercase;text-align:center;padding:0 12px}
+.info{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px}
+.info b{font-weight:600}
+.info > b{cursor:pointer}
+.info > b:hover{text-decoration:underline}
+.info .pr{white-space:nowrap}
+.info .pr b{font-weight:600}
+.info .pr.ask{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.buy{display:flex;gap:6px;margin-top:8px}
+.add{flex:1;height:32px;padding:0;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
 .add:hover,.add:focus-visible{background:var(--ink);color:#fff}
 .add.done{background:var(--ink);color:#fff}
-.empty{grid-column:1/-1;padding:64px 0;text-align:center;color:var(--muted);font-size:14px}
+.empty{display:none;text-align:center;color:var(--muted);padding:64px 0;font-size:14px}
+
+/* product view (looks like a page, but it's the same file) */
+.pv{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.pv.on{display:block}
+.pv-bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.pv-bar .bar{max-width:1200px}
+.pv-back{white-space:nowrap;flex:0 0 auto;background:none;border:0;font:inherit;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:12px 8px;position:relative;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pv-back:hover{text-decoration:underline}
+.pv-main{max-width:1200px;margin:0 auto;padding:32px 24px 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.pv-pic{position:relative;aspect-ratio:1/1;background:#f2f2f2;overflow:hidden}
+.pv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-pic .no{position:absolute;top:16px;left:18px;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.pv-info{display:flex;flex-direction:column;gap:20px;position:sticky;top:88px}
+.crumb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumb a:hover{text-decoration:underline;color:var(--ink)}
+.pv-brand{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:-8px}
+.pv-info h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:0}
+.pv-price{display:flex;align-items:center;gap:10px;font-size:24px}
+.pv-price b{font-weight:600}
+.pv-desc{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.pv-add{height:56px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.pv-add:hover{background:#fff;color:var(--ink)}
+.pv-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pv-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.pv-list li span:first-child{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.pv-list li span:last-child{color:var(--muted);text-align:right}
+.pv-nav{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.pv-nav button{background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;color:var(--muted);padding:0}
+.pv-nav button:hover{color:var(--ink)}
+.pv-more{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+.pv-more h2{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 24px;padding-top:40px;border-top:1px solid var(--line)}
+.pv-more .grid{gap:20px 16px}
+.rel{cursor:pointer}
+.rel .info{margin-top:10px}
+.pv-foot{border-top:1px solid var(--line);padding:28px 24px;text-align:center;font-size:12px;color:var(--muted)}
 
 footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 .foot{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
@@ -84,35 +124,50 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 .links a:hover{text-decoration:underline}
 .copy{max-width:1200px;margin:40px auto 0;font-size:12px;color:var(--muted)}
 
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .pv-main{grid-template-columns:1fr;gap:24px;padding:16px 20px 48px}
+  .pv-info{position:static}
+  .pv-more{padding:0 20px 56px}
+  .pv-more .grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:640px){
   nav{display:none}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .shop{padding:40px 16px 72px}
-  .hero{padding:64px 20px}
-  .shop{padding:56px 16px 72px}
+  .pv-back-long{display:none}
+  .pv-back{font-size:12px}
   .bar{padding:12px 16px;gap:10px}
   .left,.right{gap:10px}
   .logo{font-size:18px}
   .search,.search:focus-within{width:90px}
+  .hero{padding:64px 20px}
+  .products{padding:56px 20px 64px}
+  .tools h2{font-size:28px}
+  .grid{gap:22px 12px}
+  .info{font-size:13px}
 }
 </style>
 </head>
 <body>
+
 <div class="ticker"><span>Free Shipping Over ₪350 &nbsp;·&nbsp; New Drops Weekly &nbsp;·&nbsp; Best Quality &nbsp;·&nbsp; Israel's #1 Streetwear</span></div>
+
 <header>
   <div class="bar">
     <div class="left">
       <a class="logo" href="index.html">R CULTURE IL</a>
-      <form class="search" action="watches.html" method="get" role="search">
-        <input type="search" name="q" placeholder="Search" aria-label="Search" autocomplete="off">
+      <form class="search" id="searchForm" role="search">
+        <input type="search" id="q" placeholder="Search" aria-label="Search" autocomplete="off">
         <button type="submit" aria-label="Search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </button>
       </form>
     </div>
     <nav>
-      <a href="index.html#shop">Shop</a><a href="Acsessories.html">Collection</a><a href="A.html">About</a><a href="SH.html">Shipping</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="COL.html">Collection</a>
+      <a href="A.html">About</a>
+      <a href="SH.html">Shipping</a>
     </nav>
     <div class="right">
       <a class="cart" href="log.html">LOGIN</a>
@@ -124,6 +179,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
   </div>
 </header>
 
+<!-- HERO IMAGE: put the photo in the same folder as this file and keep this name -->
 <section class="hero">
   <img class="hero-img" src="3E5FEB96-0367-4402-A02C-A8E2CC086146.png" alt="" onerror="this.remove()">
   <small>Rolex · AP · Cartier · Omega · Patek · Richard Mille</small>
@@ -131,120 +187,252 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
   <a class="btn" href="#shop">Shop</a>
 </section>
 
-<section class="shop" id="shop">
+<!-- IMAGES: put each photo in watches/ named by its number, e.g. watches/1.png (800 x 800 px) -->
+<section class="products" id="shop">
   <div class="tools">
-    <h2>The collection</h2>
-    <div class="count" id="count"></div>
+    <h2>The collection<em></em></h2>
+    <p><span id="total">27</span> watches</p>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No watches match your search.</div>
 </section>
+
+<!-- Product page view (same file, no extra pages) -->
+<div class="pv" id="pv" aria-hidden="true">
+  <div class="pv-bar">
+    <div class="bar">
+      <div class="left">
+        <a class="logo" href="index.html">R CULTURE IL</a>
+      </div>
+      <button class="pv-back" id="pvBack" type="button">← Back<span class="pv-back-long"> to Watches</span></button>
+      <div class="right">
+        <a class="cart" href="log.html">LOGIN</a>
+        <a class="cart-btn" href="cart.html" aria-label="Cart">
+          <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pv-main">
+    <div class="pv-pic">
+      <img id="pvImg" alt="" data-try="0" onerror="nextExt(this)" onload="this.style.display='block'">
+      <span class="no" id="pvNo"></span>
+    </div>
+    <div class="pv-info">
+      <div class="crumb"><a href="index.html">Home</a> / <a href="#" id="pvCrumbCat">Watches</a> / <span id="pvCrumb"></span></div>
+      <div class="pv-brand" id="pvBrand"></div>
+      <h1 id="pvName"></h1>
+      <div class="pv-price"><b id="pvPrice"></b></div>
+      <p class="pv-desc" id="pvDesc"></p>
+      <button class="pv-add" id="pvAdd" type="button">Add to cart</button>
+      <ul class="pv-list">
+        <li><span>Shipping</span><span>Free over ₪350</span></li>
+        <li><span>Delivery</span><span>All over Israel</span></li>
+        <li><span>Quality</span><span>Best quality</span></li>
+      </ul>
+      <div class="pv-nav">
+        <button id="pvPrev" type="button">← Previous</button>
+        <button id="pvNext" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pv-more">
+    <h2>You may also like</h2>
+    <div class="grid" id="pvMore"></div>
+  </div>
+  <div class="pv-foot">R Culture IL® 2026</div>
+</div>
 
 <footer>
   <div class="foot">
-    <div><div class="logo">R CULTURE IL</div><p>Sneakers &amp; Streetwear · Israel</p></div>
-    <div class="links"><a href="Acsessories.html">Collection</a><a href="SH.html">Shipping</a><a href="A.html">About</a><a href="https://www.instagram.com/rcultureil/" target="_blank" rel="noopener">Instagram</a></div>
+    <div>
+      <div class="logo">R CULTURE IL</div>
+      <p>Sneakers &amp; Streetwear · Israel</p>
+    </div>
+    <div class="links">
+      <a href="COL.html">Collection</a>
+      <a href="SH.html">Shipping</a>
+      <a href="A.html">About</a>
+      <a href="https://www.instagram.com/rcultureil/" target="_blank" rel="noopener">Instagram</a>
+    </div>
   </div>
   <div class="copy">R Culture IL® 2026</div>
 </footer>
 
 <script>
-(function(){
-  /* ===== EDIT YOUR WATCHES HERE =====
-     Format: "id|Brand|Model|Price"   (price 0 = shows "DM for price")
-     Images: put them in the folder  watches/  named  1.png, 2.png ...  (jpg/webp also work) */
-  var ITEMS=[
-    "1|Rolex|Submariner|0",
-    "2|Rolex|Datejust|0",
-    "3|Rolex|GMT-Master II|0",
-    "4|Rolex|Daytona|0",
-    "5|Audemars Piguet|Royal Oak|0",
-    "6|Audemars Piguet|Royal Oak Offshore|0",
-    "7|Cartier|Tank|0",
-    "8|Cartier|Santos|0",
-    "9|Cartier|Ballon Bleu|0",
-    "10|Casio G-Shock|GA-2100|0",
-    "11|Casio G-Shock|GM-2100|0",
-    "12|Casio G-Shock|DW-5600|0",
-    "13|Omega|Seamaster|0",
-    "14|Omega|Speedmaster|0",
-    "15|Omega|Aqua Terra|0",
-    "16|Patek Philippe|Nautilus|0",
-    "17|Patek Philippe|Aquanaut|0",
-    "18|Patek Philippe|Calatrava|0",
-    "19|Richard Mille|RM 011|0",
-    "20|Richard Mille|RM 035|0",
-    "21|Richard Mille|RM 67-02|0",
-    "22|Tissot|PRX|0",
-    "23|Tissot|Gentleman|0",
-    "24|Tissot|Seastar|0"
-  ];
-  var EXTS=['png','jpg','jpeg','webp','PNG','JPG','JPEG','WEBP'];
-  var CART_KEY='cart'; // change if your cart.html uses a different localStorage key
+/* ===== EDIT YOUR WATCHES HERE =====
+   [id, 'Brand', 'Model', price]   price 0 = shows "DM for price" and the button opens Instagram */
+const WATCHES = [
+  [1,'Rolex','Submariner',340], [2,'Rolex','Datejust',340], [3,'Rolex','GMT-Master II',340], [4,'Rolex','Daytona',340],
+  [5,'Audemars Piguet','Royal Oak',0], [6,'Audemars Piguet','Royal Oak Offshore',0],
+  [7,'Cartier','Tank',320], [8,'Cartier','Santos',320], [9,'Cartier','Ballon Bleu',320],
+  [10,'Casio G-Shock','GA-2100',190], [11,'Casio G-Shock','GM-2100',190], [12,'Casio G-Shock','DW-5600',190],
+  [13,'Omega','Seamaster',270], [14,'Omega','Speedmaster',270], [15,'Omega','Aqua Terra',270],
+  [16,'Patek Philippe','Nautilus',0], [17,'Patek Philippe','Aquanaut',0], [18,'Patek Philippe','Calatrava',0],
+  [19,'Richard Mille','RM 011',0], [20,'Richard Mille','RM 035',0], [21,'Richard Mille','RM 67-02',0],
+  [22,'Tissot','PRX',0], [23,'Tissot','Gentleman',0], [24,'Tissot','Seastar',0],
+  [25,'Seiko','5 Sports',290], [26,'Seiko','Presage',290], [27,'Seiko','Prospex',290]
+];
+const IG = 'https://www.instagram.com/rcultureil/';
+const EXTS = ['png','jpg','jpeg','webp','PNG','JPG','JPEG','WEBP']; // the page tries each one
+const W = id => WATCHES.find(x => x[0] === id);
+const fullName = w => w[1] + ' ' + w[2];
+const priceOf = id => W(id)[3];
+const priceTxt = id => priceOf(id) ? '₪' + priceOf(id).toLocaleString() : 'DM for price';
+const btnTxt = id => priceOf(id) ? 'Add to cart' : 'DM to order';
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  var catalog=ITEMS.map(function(r){
-    var p=r.split('|');
-    return {id:p[0],brand:p[1],model:p[2],price:Number(p[3])||0,name:p[1]+' '+p[2]};
+function nextExt(img){
+  const n = +img.dataset.try + 1;
+  if(n < EXTS.length){ img.dataset.try = n; img.src = `watches/${img.dataset.id}.${EXTS[n]}`; }
+  else img.style.display = 'none';
+}
+function cardHTML(w, rel){
+  const id = w[0], name = fullName(w);
+  return `
+  <article class="card${rel ? ' rel' : ''}" data-id="${id}" data-name="${esc(name.toLowerCase())} ${id} watch watches שעון">
+    <div class="pic">
+      <span class="ph-txt">${esc(w[1])}</span>
+      <img src="watches/${id}.${EXTS[0]}" data-id="${id}" data-try="0" alt="${esc(name)}" loading="lazy" onerror="nextExt(this)" onload="this.style.display='block'">
+      <span class="no">#${id}</span>
+    </div>
+    <div class="info"><b>${esc(name)}</b><span class="pr${priceOf(id) ? '' : ' ask'}"><b>${priceTxt(id)}</b></span></div>
+    ${rel ? '' : `<div class="buy"><button class="add" data-id="${id}">${btnTxt(id)}</button></div>`}
+  </article>`;
+}
+const grid = document.getElementById('grid');
+grid.innerHTML = WATCHES.map(w => cardHTML(w, false)).join('');
+
+/* cart (saved in the browser, same format as the other pages) */
+function getCart(){ try{ return JSON.parse(localStorage.getItem('rc_cart')) || []; }catch(e){ return []; } }
+function saveCart(c){ try{ localStorage.setItem('rc_cart', JSON.stringify(c)); }catch(e){} }
+function updateCount(){
+  const n = getCart().reduce((n,i)=>n+i.qty,0);
+  document.querySelectorAll('.cart-count').forEach(el => el.textContent = n);
+}
+function addToCart(id){
+  const w = W(id), cart = getCart();
+  const row = cart.find(i => i.id === id && i.cat === 'watches');
+  row ? row.qty++ : cart.push({id, cat:'watches', name:fullName(w), size:'One size', price:priceOf(id), qty:1});
+  saveCart(cart); updateCount();
+}
+function order(id, btn, label){
+  if(!priceOf(id)){ window.open(IG, '_blank', 'noopener'); return; }
+  addToCart(id);
+  btn.textContent = 'Added ✓'; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1200);
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.add');
+  if(b){ order(+b.dataset.id, b, btnTxt(+b.dataset.id)); return; }
+  /* click picture or name -> open product page */
+  const open = e.target.closest('.pic, .info > b');
+  if(open){ openProduct(+open.closest('.card').dataset.id); }
+});
+updateCount();
+
+/* product view — same file, looks like its own page. Link format: watches.html#p13 */
+const pv = document.getElementById('pv');
+let curId = null, openedByClick = false;
+
+function visibleIds(){
+  return [...grid.querySelectorAll('.card')].filter(c => c.style.display !== 'none').map(c => +c.dataset.id);
+}
+function showProduct(id){
+  const idx = WATCHES.findIndex(x => x[0] === id); if(idx < 0) return hideProduct();
+  const w = WATCHES[idx], name = fullName(w);
+  curId = id;
+  document.getElementById('pvBrand').textContent = w[1];
+  document.getElementById('pvName').textContent = w[2];
+  document.getElementById('pvCrumb').textContent = name;
+  document.getElementById('pvNo').textContent = '#' + id;
+  document.getElementById('pvPrice').textContent = priceTxt(id);
+  document.getElementById('pvDesc').textContent = priceOf(id)
+    ? 'Premium watch from ' + w[1] + '. Delivered all over Israel.'
+    : 'Premium watch from ' + w[1] + '. Message us on Instagram for availability, details and price.';
+  document.getElementById('pvAdd').textContent = btnTxt(id);
+  document.title = name + ' | R CULTURE IL';
+  const img = document.getElementById('pvImg');
+  img.style.display = 'block'; img.dataset.id = id; img.dataset.try = 0; img.alt = name;
+  img.src = `watches/${id}.${EXTS[0]}`;
+  /* "you may also like": next 4 watches */
+  let more = '';
+  for(let k = 1; k <= 4; k++) more += cardHTML(WATCHES[(idx + k) % WATCHES.length], true);
+  document.getElementById('pvMore').innerHTML = more;
+  pv.classList.add('on'); pv.setAttribute('aria-hidden','false'); pv.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function hideProduct(){
+  pv.classList.remove('on'); pv.setAttribute('aria-hidden','true');
+  document.body.style.overflow = ''; document.title = 'Watches | R CULTURE IL'; curId = null;
+}
+function syncFromHash(){
+  const m = location.hash.match(/^#p(\d+)$/);
+  m ? showProduct(+m[1]) : hideProduct();
+}
+function openProduct(id){
+  if(location.hash === '#p' + id){ openedByClick = false; showProduct(id); return; }
+  openedByClick = true; location.hash = 'p' + id;
+}
+function closeProduct(){
+  const viaHistory = openedByClick;
+  openedByClick = false;
+  hideProduct();
+  try{
+    if(viaHistory) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+  }catch(err){
+    try{ location.hash = ''; }catch(e2){}
+  }
+}
+function goTo(id){
+  try{ history.replaceState(null, '', '#p' + id); }catch(err){}
+  showProduct(id);
+}
+function step(d){
+  const ids = visibleIds(); if(!ids.length) return;
+  let i = ids.indexOf(curId); if(i < 0) i = 0;
+  goTo(ids[(i + d + ids.length) % ids.length]);
+}
+document.getElementById('pvAdd').addEventListener('click', e => {
+  const b = e.currentTarget;
+  order(curId, b, btnTxt(curId));
+});
+document.getElementById('pvMore').addEventListener('click', e => {
+  const c = e.target.closest('.rel'); if(c) goTo(+c.dataset.id);
+});
+document.getElementById('pvBack').addEventListener('click', closeProduct);
+document.getElementById('pvCrumbCat').addEventListener('click', e => { e.preventDefault(); closeProduct(); });
+document.getElementById('pvPrev').addEventListener('click', () => step(-1));
+document.getElementById('pvNext').addEventListener('click', () => step(1));
+document.addEventListener('keydown', e => {
+  if(!pv.classList.contains('on')) return;
+  if(e.key === 'Escape') closeProduct();
+  if(e.key === 'ArrowLeft') step(-1);
+  if(e.key === 'ArrowRight') step(1);
+});
+window.addEventListener('hashchange', syncFromHash);
+syncFromHash();
+
+/* live search */
+const q = document.getElementById('q');
+function filter(){
+  const v = q.value.trim().toLowerCase(); let n = 0;
+  grid.querySelectorAll('.card').forEach(c => {
+    const show = !v || c.dataset.name.includes(v);
+    c.style.display = show ? '' : 'none'; if(show) n++;
   });
-
-  var grid=document.getElementById('grid');
-  var countEl=document.getElementById('count');
-  var q=(new URLSearchParams(location.search).get('q')||'').trim().toLowerCase();
-
-  var input=document.querySelector('.search input');
-  if(input&&q)input.value=new URLSearchParams(location.search).get('q');
-
-  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-
-  window.__wNext=function(img){
-    var n=Number(img.dataset.try)+1;
-    if(n<EXTS.length){img.dataset.try=n;img.src='watches/'+img.dataset.id+'.'+EXTS[n];}
-    else img.remove();
-  };
-
-  function visible(){
-    var terms=q.split(/\s+/).filter(Boolean);
-    return catalog.filter(function(it){
-      var hay=(it.name+' watch watches שעון שעונים').toLowerCase();
-      return terms.every(function(t){return hay.indexOf(t)>-1;});
-    });
-  }
-
-  function draw(){
-    var list=visible();
-    countEl.textContent=list.length+' '+(list.length===1?'watch':'watches');
-    if(!list.length){grid.innerHTML='<div class="empty">No watches found.</div>';return;}
-    grid.innerHTML=list.map(function(it){
-      var price=it.price?('₪'+it.price.toLocaleString()):'DM for price';
-      return '<article class="card">'+
-        '<div class="pic"><span class="ph-txt">'+esc(it.brand.split(' ')[0])+'</span>'+
-        '<img src="watches/'+it.id+'.'+EXTS[0]+'" data-try="0" data-id="'+it.id+'" alt="'+esc(it.name)+'" loading="lazy" onerror="__wNext(this)"></div>'+
-        '<div class="info"><span class="brand">'+esc(it.brand)+'</span><span class="name">'+esc(it.model)+'</span><span class="price">'+price+'</span>'+
-        '<button class="add" data-id="'+it.id+'">Add to cart</button></div></article>';
-    }).join('');
-  }
-
-  /* Cart (localStorage). Adjust to match the way your other category pages save items. */
-  function readCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[];}catch(e){return [];}}
-  function saveCart(c){try{localStorage.setItem(CART_KEY,JSON.stringify(c));}catch(e){}}
-  function updateCount(){
-    var n=readCart().reduce(function(s,i){return s+(Number(i.qty)||1);},0);
-    var el=document.getElementById('cartCount');if(el)el.textContent=n;
-  }
-  grid.addEventListener('click',function(e){
-    var btn=e.target.closest('.add');if(!btn)return;
-    var it=catalog.filter(function(x){return x.id===btn.dataset.id;})[0];if(!it)return;
-    var cart=readCart();
-    var found=cart.filter(function(x){return x.id==='watches-'+it.id;})[0];
-    if(found)found.qty=(Number(found.qty)||1)+1;
-    else cart.push({id:'watches-'+it.id,name:it.name,price:it.price,qty:1,cat:'watches',img:'watches/'+it.id+'.png'});
-    saveCart(cart);updateCount();
-    btn.textContent='Added ✓';btn.classList.add('done');
-    setTimeout(function(){btn.textContent='Add to cart';btn.classList.remove('done');},1200);
-  });
-
-  draw();updateCount();
-})();
+  document.getElementById('total').textContent = n;
+  document.getElementById('empty').style.display = n ? 'none' : 'block';
+}
+q.addEventListener('input', filter);
+document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); filter(); });
+const initQ = new URLSearchParams(location.search).get('q');
+if(initQ){ q.value = initQ; filter(); }
 </script>
-<script src="auth-ui.js"></script>
+
 </body>
 </html>
