@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 
 <section class="title">
   <h1>Winter<em>חורף</em></h1>
-  <p><span id="total">71</span> items · ₪229 each</p>
+  <p><span id="total">71</span> items · Hoodies ₪170 · Sets ₪229 · Coats ₪250</p>
 </section>
 
 <div class="filters" id="filters">
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 </footer>
 
 <script>
-const PRICE = 169;
+const PRICES = {sweaters:170, sets:229, coats:250}; // change the checkout function too
 const SIZES = ['S','M','L','XL','XXL'];
 const IMG_DIRS = ['', 'img/']; // the page looks next to the html file first, then inside an img folder
 const EXTS = ['png','jpg','jpeg','webp','PNG','JPG','JPEG','WEBP']; // the page tries each one
@@ -404,7 +404,7 @@ function card({cat,id,name}){ return `
       <img src="${imgCandidates(cat,id)[0]}" data-cat="${cat}" data-id="${id}" data-try="0" alt="${name}" loading="lazy" onerror="nextExt(this)" onload="this.style.display='block'">
       <span class="no">${PREFIX[cat]}${id}</span>
     </div>
-    <div class="info"><b>${name}</b><span class="pr"><b>₪${PRICE}</b></span></div>
+    <div class="info"><b>${name}</b><span class="pr"><b>₪${PRICES[cat]}</b></span></div>
     <div class="buy">
       <select class="size" aria-label="Size">
         <option value="">Size</option>
@@ -430,7 +430,7 @@ function updateCount(){
 function addToCart(cat, id, size, color = ''){
   const t = itemOf(cat,id), cart = getCart();
   const row = cart.find(i => i.id === id && i.cat === cat && i.size === size && (i.color || '') === color);
-  row ? row.qty++ : cart.push({id, cat, name:clean(t.name) + (color ? ' – ' + color : ''), color, size, price:PRICE, qty:1});
+  row ? row.qty++ : cart.push({id, cat, name:clean(t.name) + (color ? ' – ' + color : ''), color, size, price:PRICES[cat], qty:1});
   saveCart(cart); updateCount();
 }
 grid.addEventListener('click', e => {
@@ -483,7 +483,7 @@ function showProduct(cat, id){
   document.getElementById('pvName').textContent = name;
   document.getElementById('pvCrumb').textContent = name;
   document.getElementById('pvNo').textContent = PREFIX[cat] + id;
-  document.getElementById('pvPrice').textContent = '₪' + PRICE;
+  document.getElementById('pvPrice').textContent = '₪' + PRICES[cat];
   document.getElementById('pvDesc').textContent = 'Premium quality winter streetwear. Warm, soft and built to last all season.';
   document.title = name + ' | R CULTURE IL';
   const img = document.getElementById('pvImg');
@@ -506,7 +506,7 @@ function showProduct(cat, id){
     const r = ITEMS[(idx + k) % ITEMS.length];
     more += `<article class="card rel" data-cat="${r.cat}" data-id="${r.id}">
       <div class="pic"><img src="${imgCandidates(r.cat, r.id)[0]}" data-cat="${r.cat}" data-id="${r.id}" data-try="0" alt="${clean(r.name)}" loading="lazy" onerror="nextExt(this)" onload="this.style.display='block'"><span class="no">${PREFIX[r.cat]}${r.id}</span></div>
-      <div class="info"><b>${clean(r.name)}</b><span class="pr"><b>₪${PRICE}</b></span></div>
+      <div class="info"><b>${clean(r.name)}</b><span class="pr"><b>₪${PRICES[r.cat]}</b></span></div>
     </article>`;
   }
   document.getElementById('pvMore').innerHTML = more;
