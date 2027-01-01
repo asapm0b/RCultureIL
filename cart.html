@@ -101,7 +101,7 @@ if (!window.paypal) {
       cart = cart.filter(i => i.cat === 'watches'); render();
       location.href = 'account.html?order=' + d.order;
     }
-  }).render('#paypal');
+  }).render('#paypal').catch(e => { $('msg').textContent = 'PayPal error: ' + e.message; });
 }
 </script>
 </body>
