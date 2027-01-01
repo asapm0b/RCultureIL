@@ -78,24 +78,31 @@ async function call(body){
   $('msg').textContent = m;
   throw new Error(m);
 }
-paypal.Buttons({
-  createOrder: async () => {
-    $('msg').textContent = '';
-    const {data:{session}} = await sb.auth.getSession();
-    if (!session) { location.href = 'log.html'; throw new Error('Please log in'); }
-    if (!$('form').reportValidity()) throw new Error('Fill in all details');
-    const d = await call({ action: 'create',
-      phone: $('phone').value.trim(), city: $('city').value.trim(), address: $('address').value.trim(),
-      items: canOrder().map(({name, size, qty}) => ({name, size, qty})) });
-    return d.id;
-  },
-  onApprove: async data => {
-    const d = await call({ action: 'capture', id: data.orderID });
-    cart = cart.filter(i => i.cat === 'watches'); render();
-    location.href = 'account.html?order=' + d.order;
-  }
-}).render('#paypal');
+
+// Draw the cart first, so it shows even if PayPal fails to load
 render();
+
+if (!window.paypal) {
+  $('msg').textContent = 'PayPal did not load. Please refresh or try another browser.';
+} else {
+  paypal.Buttons({
+    createOrder: async () => {
+      $('msg').textContent = '';
+      const {data:{session}} = await sb.auth.getSession();
+      if (!session) { location.href = 'log.html'; throw new Error('Please log in'); }
+      if (!$('form').reportValidity()) throw new Error('Fill in all details');
+      const d = await call({ action: 'create',
+        phone: $('phone').value.trim(), city: $('city').value.trim(), address: $('address').value.trim(),
+        items: canOrder().map(({name, size, qty}) => ({name, size, qty})) });
+      return d.id;
+    },
+    onApprove: async data => {
+      const d = await call({ action: 'capture', id: data.orderID });
+      cart = cart.filter(i => i.cat === 'watches'); render();
+      location.href = 'account.html?order=' + d.order;
+    }
+  }).render('#paypal');
+}
 </script>
 </body>
 </html>
