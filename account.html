@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | R CULTURE IL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0a0a0a;--muted:#6b6b6b;--line:#e8e8e8;--display:'Anton','Impact',sans-serif;--body:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--body)}
+a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid var(--line)}
+.bar{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.06em}
+.bar button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+main{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,80px);text-transform:uppercase;margin:0 0 8px;line-height:.95}
+.who{color:var(--muted);font-size:14px;margin:0 0 28px}
+.ok{border:1.5px solid var(--ink);padding:14px 16px;margin-bottom:28px;font-weight:600;display:none}
+.order{border:1px solid var(--line);padding:20px;margin-bottom:16px}
+.order.new{border:1.5px solid var(--ink)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.meta{color:var(--muted);font-size:13px;margin:6px 0 12px}
+.li{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.status{font-size:12px;border:1px solid var(--ink);padding:2px 8px}
+.empty{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="index.html">R CULTURE IL</a><button id="out">Logout</button></div></header>
+<main>
+  <h1>My account</h1>
+  <p class="who" id="who"></p>
+  <div class="ok" id="ok"></div>
+  <h2 style="font-size:18px">Orders</h2>
+  <div id="orders"><p class="empty">Loading…</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = 'https://tujeeiwqnntsrtkjcodq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_wnMMeTKClp_wuSRiaeD21g_b49hYSHa';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '₪' + (Math.round(n * 100) / 100);
+const justPlaced = new URLSearchParams(location.search).get('order');
+
+$('out').onclick = async () => { await sb.auth.signOut(); location.href = 'index.html'; };
+
+(async () => {
+  const {data:{session}} = await sb.auth.getSession();
+  if(!session){ location.href = 'log.html'; return; }
+  $('who').textContent = session.user.email || '';
+  if(justPlaced){ $('ok').style.display = 'block'; $('ok').textContent = 'Order #' + justPlaced + ' placed. We will call you to confirm.'; }
+
+  const {data, error} = await sb.from('orders').select('*, order_items(*)').order('created_at', {ascending:false});
+  if(error){ $('orders').innerHTML = '<p class="empty">Could not load orders: ' + esc(error.message) + '</p>'; return; }
+  $('orders').innerHTML = data.length ? data.map(o => `
+    <article class="order${String(o.id) === justPlaced ? ' new' : ''}">
+      <div class="top"><span>Order #${o.id}</span><span class="status">${esc(o.status)}</span><span>${money(o.total)}</span></div>
+      <div class="meta">${new Date(o.created_at).toLocaleString('en-GB')} · ${esc(o.city)}, ${esc(o.address)}</div>
+      ${o.order_items.map(i => `<div class="li"><span>${i.qty} × ${esc(i.name)}${i.size ? ' (' + esc(i.size) + ')' : ''}</span><span>${money(i.price * i.qty)}</span></div>`).join('')}
+    </article>`).join('') : '<p class="empty">No orders yet.</p>';
+})();
+</script>
+</body>
+</html>
