@@ -32,7 +32,7 @@ nav a:hover::after,nav a.on::after{width:100%}
 
 .search{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ink);padding:3px 0;width:130px;transition:width .25s}
 .search:focus-within{width:180px}
-.search input{border:0;outline:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.06em;width:100%;color:var(--ink);padding:0}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:12px;letter-spacing:.06em;width:100%;height:auto;color:var(--ink);padding:0;box-shadow:none}
 .search input::placeholder{color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .search button{border:0;background:none;padding:0;cursor:pointer;display:flex;color:var(--ink)}
 .search svg,.cart-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -58,8 +58,8 @@ main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:32px 24px 96px}
 form{display:grid;gap:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{display:grid;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-input{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:14px;letter-spacing:normal;text-transform:none;font-weight:400;outline:0}
-input:focus{box-shadow:0 0 0 3px rgba(10,10,10,.12)}
+main input{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:14px;letter-spacing:normal;text-transform:none;font-weight:400;outline:0}
+main input:focus{box-shadow:0 0 0 3px rgba(10,10,10,.12)}
 .submit{height:46px;margin-top:6px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
 .submit:hover,.submit:focus-visible{background:#fff;color:var(--ink)}
 .submit:disabled{opacity:.45;cursor:wait}
@@ -181,13 +181,16 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
   <div class="copy">R Culture IL® 2026</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
   // ====== CONFIG ======
-  const SUPABASE_URL  = "https://syjaeymotxjgxnweciho.supabase.co";
-  const SUPABASE_ANON = "PASTE_YOUR_ANON_PUBLIC_KEY_HERE"; // Supabase > Project Settings > API > anon public
+  const SUPABASE_URL  = "https://tujeeiwqnntsrtkjcodq.supabase.co";
+  const SUPABASE_ANON = "sb_publishable_wnMMeTKClp_wuSRiaeD21g_b49hYSHa";
   const REDIRECT_AFTER_LOGIN = "index.html";
   // ====================
+
+  // Read this before the client is created, because the client clears the address
+  const isRecovery = location.hash.includes("type=recovery");
 
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
   const $ = id => document.getElementById(id);
@@ -200,9 +203,21 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
     $("cartCount").textContent = c.reduce((n, i) => n + i.qty, 0);
   } catch (e) {}
 
+  // Password reset link -> ask for a new password
+  sb.auth.onAuthStateChange(event => {
+    if (event !== "PASSWORD_RECOVERY") return;
+    setTimeout(async () => {
+      const password = prompt("Enter a new password (min. 6 characters)");
+      if (!password) return;
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) return say(error.message, "err");
+      location.href = REDIRECT_AFTER_LOGIN;
+    }, 0);
+  });
+
   // Already logged in -> skip this page
   sb.auth.getSession().then(({ data }) => {
-    if (data.session) location.replace(REDIRECT_AFTER_LOGIN);
+    if (data.session && !isRecovery) location.replace(REDIRECT_AFTER_LOGIN);
   });
 
   // Tabs
@@ -224,7 +239,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
     const email = $("login-email").value.trim();
     const password = $("login-password").value;
     if (!email || !password) return say("Enter your email and password.", "err");
-    const btn = e.submitter; btn.disabled = true; say("");
+    const btn = e.target.querySelector(".submit"); btn.disabled = true; say("");
     const { error } = await sb.auth.signInWithPassword({ email, password });
     btn.disabled = false;
     if (error) return say(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message, "err");
@@ -232,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
     location.href = REDIRECT_AFTER_LOGIN;
   });
 
-  // Signup (also writes the row in `profiles`)
+  // Signup
   $("signup-form").addEventListener("submit", async e => {
     e.preventDefault();
     const first_name = $("su-first").value.trim();
@@ -241,11 +256,14 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
     const password   = $("su-password").value;
     if (!first_name || !last_name || !email || password.length < 6)
       return say("Fill in every field. Password needs at least 6 characters.", "err");
-    const btn = e.submitter; btn.disabled = true; say("");
+    const btn = e.target.querySelector(".submit"); btn.disabled = true; say("");
 
     const { data, error } = await sb.auth.signUp({
       email, password,
-      options: { data: { first_name, last_name } }
+      options: {
+        data: { first_name, last_name },
+        emailRedirectTo: location.origin + location.pathname
+      }
     });
     if (error) { btn.disabled = false; return say(error.message, "err"); }
 
