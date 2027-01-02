@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 
 <section class="title">
   <h1>Shoes<em>נעליים</em></h1>
-  <p><span id="total">60</span> items · from ₪250</p>
+  <p><span id="total">60</span> items · from ₪190</p>
 </section>
 
 <!-- IMAGES: put each photo in shoes/ named by its number, e.g. shoes/63.png (800 x 800 px) -->
@@ -261,8 +261,11 @@ footer{border-top:1px solid var(--line);padding:56px 24px 40px}
 </footer>
 
 <script>
-const PRICE = 340; // all shoes are ₪340 on the live site
-const priceOf = id => PRICE;
+// Shoe prices by number. Numbers not listed cost ₪340. Change the checkout function too.
+const PRICE_GROUPS = {190:[31], 210:[34], 220:[11], 240:[32, 33], 249:[2, 3], 255:[42, 43, 44], 290:[30], 310:[26, 27, 28, 29, 35, 36, 37, 38, 39, 40, 41], 320:[13, 14, 15, 16, 17, 18, 19], 350:[22, 23, 24, 25], 370:[6, 7, 8, 9, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]};
+const PRICES = {};
+Object.entries(PRICE_GROUPS).forEach(([price,ids]) => ids.forEach(id => PRICES[id] = +price));
+const priceOf = id => PRICES[id] || 340;
 const SIZES = ['36','37','38','39','40','41','42','43','44','45','46']; // EU sizes
 const EXTS = ['png','jpg','jpeg','webp','PNG','JPG','JPEG','WEBP']; // the page tries each one
 const SHOES = [
