@@ -14,6 +14,7 @@ header{display:flex;justify-content:space-between;align-items:center;font-size:1
 .logo,h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.04em}
 .logo{font-size:22px}
 h1{font-size:64px;margin:16px 0;text-transform:uppercase}
+.row[hidden]{display:none}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e8e8;padding:14px 0;font-size:14px}
 .row span:first-child{flex:1}
 .row small{display:block;color:#6b6b6b}
@@ -29,7 +30,8 @@ input{width:100%;height:46px;margin-top:10px;padding:0 14px;border:1.5px solid #
 <main>
   <h1>Cart</h1>
   <div id="items"></div>
-  <div class="total"><span>Subtotal</span><span id="total"></span></div>
+  <div class="row" id="deal" hidden><span>Buy 3 watches, 1 free</span><b id="off"></b></div>
+  <div class="total"><span>Total</span><span id="total"></span></div>
   <form id="form">
     <input id="phone" type="tel" placeholder="Phone" required>
     <input id="city" placeholder="City" required>
@@ -49,6 +51,12 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('rc_cart')) || []; } catch (e) {}
 const canOrder = () => cart;
 
+// Same rule as the checkout function: for every 3 watches, the cheapest ones are free
+function watchDiscount(rows){
+  const prices = rows.filter(r => r.size === 'One size').flatMap(r => Array(r.qty).fill(r.price)).sort((a, b) => a - b);
+  return prices.slice(0, Math.floor(prices.length / 3)).reduce((s, p) => s + p, 0);
+}
+
 function render(){
   try { localStorage.setItem('rc_cart', JSON.stringify(cart)); } catch (e) {}
   $('items').innerHTML = cart.length ? cart.map((i, n) => `
@@ -58,7 +66,10 @@ function render(){
       <button data-n="${n}" data-d="1" aria-label="More">+</button>
       <b>₪${i.price * i.qty}</b>
     </div>`).join('') : '<p>Your cart is empty.</p>';
-  $('total').textContent = '₪' + canOrder().reduce((s, i) => s + i.price * i.qty, 0);
+  const off = watchDiscount(canOrder());
+  $('deal').hidden = !off;
+  $('off').textContent = '−₪' + off;
+  $('total').textContent = '₪' + (canOrder().reduce((s, i) => s + i.price * i.qty, 0) - off);
   $('form').style.display = canOrder().length ? '' : 'none';
 }
 $('items').onclick = e => {
